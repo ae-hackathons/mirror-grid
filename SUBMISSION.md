@@ -1,19 +1,26 @@
-# Mirror Grid
+# Mirror Grid — Can You Place the 41st Dot?
 
 ## Description
 
-Can you place 41 dots on a 21 × 21 grid without lining up three? Every move has to respect two mirrors. Try adding a dot at the center and see why it breaks 20 lines at once.
+Try to add one dot to a 21 × 21 grid. Keep the pattern symmetric across both middle lines and never let three dots line up. The center looks promising. Click it and you’ll break 20 lines at once.
 
-With Codex and Lean 4 we proved the exact answer is 40. Our upper bound covers every odd grid with these two mirrors. Two independent programs counted 172 optimal layouts across 13 grid sizes. Play with every layout and see the proof for yourself.
+Could a completely different layout fit 41? We used Codex and Lean 4 to prove that 40 is the limit. Explore 172 optimal layouts across 13 grid sizes and see how two mirrors change the answer.
+
+Try it at https://ae-hackathons.github.io/mirror-grid/
 
 ## Submission details
 
 - Team — Tiago de Gaspari
-- Category — Computational geometry or Other
-- Cover — cover.png, 1600 × 900
-- Demo — index.html, with style.css and gallery.js alongside it
-- Presentation — talk.pptx or talk.pdf
-- Evidence — Mirror.lean, lean.txt, paper.pdf and counts.txt
+- Suggested category — Computational geometry, or Other if unavailable
+- Tags — No-three-in-line, combinatorics, Lean 4, AI-assisted mathematics
+- Repository — https://github.com/ae-hackathons/mirror-grid
+- Live demo — https://ae-hackathons.github.io/mirror-grid/
+- Public presentation — https://ae-hackathons.github.io/mirror-grid/talk.pdf
+- Cover image — https://ae-hackathons.github.io/mirror-grid/cover.png (1600 × 900 PNG)
+- Research paper — https://ae-hackathons.github.io/mirror-grid/paper.pdf
+- Lean source — https://github.com/ae-hackathons/mirror-grid/blob/main/Mirror.lean
+- Verification log — https://ae-hackathons.github.io/mirror-grid/lean.txt
+- AI assistance — Codex helped develop the proof, write the code, run experiments and prepare the presentation. Lean 4 checked the formal theorem.
 
 ## Five-minute run
 

@@ -1,6 +1,6 @@
 # Mirror Grid
 
-[Open the puzzle](index.html) · [Paper](paper.pdf) · [Lean proof](Mirror.lean) · [Talk](talk.pdf)
+[Open the puzzle](https://ae-hackathons.github.io/mirror-grid/) · [Paper](paper.pdf) · [Lean proof](Mirror.lean) · [Talk](talk.pdf)
 
 ![40-dot mirror puzzle](cover.png)
 
