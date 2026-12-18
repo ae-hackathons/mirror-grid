@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Two mirrors and no three in line\\on odd square grids}
+\author{Tiago de Gaspari}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd $n\ge3$ we prove that a subset of an $n$ by $n$ grid invariant
+under both axial reflections and containing no collinear triple has
+size at most $2n-2$. We classify equality by two permutation searches.
+Two implementations count 172 extremal sets across the odd sizes
+from 3 through 27. A Lean 4 proof establishes the bound for all odd
+sizes and verifies a 40-point example on the 21 by 21 grid.
+\end{abstract}
+\section{The constraint}
+Let $n=2k+1$, $k\ge1$, and use coordinates $-k,\ldots,k$.
+Reflection in the middle column and reflection in the middle row
+act independently, so $(x,y)$ requires all four sign choices
+$(\pm x,\pm y)$, with duplicates removed. These are the only symmetry
+requirements. The no-three rule applies to every Euclidean line.
+
+The classical bound is two points per row. Flammenkamp's discussion
+of odd reflection symmetry \cite{sym} already excludes $2n$. Here we
+account for the next missing point and determine how equality can occur.
+A computer vision interpretation is the placement of landmarks when a
+three-point procedure needs a nondegenerate triangle and the placement
+must respect two mirrors. This criterion alone gives no lower bound
+on the angles of such triangles.
+
+\begin{theorem}
+Every admissible set has at most $4k=2n-2$ points.
+\end{theorem}
+\begin{proof}
+An occupied origin excludes every other point since the two reflections
+together give its opposite. Otherwise the middle column is empty or
+contains two points $(0,\pm b)$ with $b>0$. In the first case the other
+$2k$ columns contain at most $4k$ points. In the second case the two rows
+$y=\pm b$ are singletons, since any further point brings a distinct
+reflected partner. The row count is at most $2+2(n-2)=4k$.
+\end{proof}
+
+\section{When every available place is used}
+If the middle column is empty, each other column must contain two points.
+A point in the middle row would be alone in its column, so that row is
+also empty. Every noncentral row is full. Taking absolute coordinates
+therefore gives a permutation of $\{1,\ldots,k\}$, with one four-point
+orbit for each entry.
+
+If the middle column is occupied, its two singleton rows leave all
+other rows full, including the middle row. Its pair $(\pm a,0)$
+forces singleton columns at $\pm a$. The remaining columns are full.
+Consequently the absolute coordinates form a permutation of
+$\{0,\ldots,k\}$ with zero sent to a positive value. Two entries
+produce orbits of size two, the rest orbits of size four. In either case
+the construction is reversible provided all triples pass the line test.
+The board fixes the coordinate axes, so a transpose is counted separately
+when it changes the set.
+
+\section{Enumeration and a witness}
+For $p,q,r$ the test is
+\[
+ (q_x-p_x)(r_y-p_y)-(q_y-p_y)(r_x-p_x)\ne0.
+\]
+The program \texttt{classify.py} extends permutations in increasing
+column distance. No single orbit contains a collinear triple. It checks
+every pair of orbits for a triple, then every triple of orbits with one
+point in each. In the latter case a reflection can move the newest point
+to the nonnegative quadrant while preserving both earlier orbits.
+A rejected prefix remains invalid under extension. Independently,
+\texttt{independent.cpp} inserts every point of the new orbit in turn,
+testing it against every pair already inserted, including points just
+added. Both procedures count the following solutions.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrrrrr}
+\toprule
+$n$&3&5&7&9&11&13&15&17&19&21&23&25&27\\
+\midrule
+Empty axes&1&1&4&8&5&4&3&1&4&2&0&4&0\\
+Both axes used&1&3&10&5&8&24&19&16&2&18&10&11&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=21$ take $p=(6,9,2,10,5,3,4,7,1,8)$ in one-line notation.
+Use $(\pm i,\pm p_i)$ for $1\le i\le10$. These 40 points have
+$\binom{40}{3}=9880$ unordered triples. Every determinant is nonzero.
+This construction reaches the upper bound. At sides 23 and 27 the
+second family is essential according to the enumeration.
+
+\newpage
+\section{Verification and limitations}
+In \texttt{Mirror.lean}, coordinates are translated by $(k,k)$.
+The predicate \texttt{Valid} checks the box, the two reflections and
+the determinant for all distinct triples. The theorem
+\texttt{Mirror.upper} gives the universal bound. For the example,
+\texttt{decide +kernel} checks the literal point set.
+The theorem \texttt{Mirror.optimum} combines both statements.
+Its reported axioms are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Use Lean and Mathlib v4.19.0 and the build
+instructions in the accompanying README.
+
+The census is a separate computation. The file \texttt{test.py}
+checks every displayed set with a third test, comparing reduced
+unoriented slopes from each point. A repeated slope is equivalent to
+a forbidden triple. Passing that test proves validity of each listed
+example, while completeness depends on the permutation argument and
+enumerators. The formal theorem makes no assumption about these counts.
+
+For reproducibility, the plain text census lists side length, count
+with empty axes and count with occupied axes. The downloadable gallery
+records one point per orbit. For example the first entry of the
+21 by 21 gallery gives the witness above. No record or priority claim
+is made. The argument gives no improved bound for grids without these
+two symmetries. Attainment for all larger odd sizes is a separate question.
+
+\paragraph{Disclosure.} OpenAI Codex assisted with mathematical reasoning,
+search code, formalization, testing and writing.
+\begin{thebibliography}{9}
+\bibitem{sym} A. Flammenkamp, \emph{Symmetries in No-Three-in-Line
+Configurations}, odd order and axial reflection.
+\url{https://wwwhomes.uni-bielefeld.de/achim/no3in/symmetry_remarks.html}.
+\bibitem{overview} E. W. Weisstein, \emph{No-Three-in-a-Line Problem},
+MathWorld. \url{https://mathworld.wolfram.com/No-Three-in-a-LineProblem.html}.
+\end{thebibliography}
+\end{document}

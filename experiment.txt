@@ -1,0 +1,12 @@
+3 x 3: 4 dots, 4 triples clear
+5 x 5: 8 dots, 56 triples clear
+7 x 7: 12 dots, 220 triples clear
+9 x 9: 16 dots, 560 triples clear
+11 x 11: 20 dots, 1140 triples clear
+13 x 13: 24 dots, 2024 triples clear
+15 x 15: 28 dots, 3276 triples clear
+17 x 17: 32 dots, 4960 triples clear
+19 x 19: 36 dots, 7140 triples clear
+21 x 21: 40 dots, 9880 triples clear
+Lean witness and independent slope check agree.
+All 172 gallery layouts checked independently.

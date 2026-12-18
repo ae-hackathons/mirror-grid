@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mirror Grid · No three in line</title><link rel="stylesheet" href="style.css">
+<main><nav>01 / Discrete geometry <a href="#proof">Explore the proof ↓</a></nav>
+<h1>Mirror Grid</h1><p>Place dots without lining up three of them, even on a steep diagonal. Each move reflects across both middle lines. How full can the grid get?</p>
+<section><div id="board" aria-label="Mirror puzzle"></div><aside>
+<div class="bar"><label for="size">Grid size</label><select id="size"></select></div>
+<div class="bar strip"><div><small>Dots / ceiling</small><div id="score" class="score"></div></div><div><small>Bad triples</small><div id="bad" class="score"></div></div></div>
+<p id="status" role="status"></p>
+<div class="actions"><button class="main" id="solve">Show optimum</button><button id="clear">Clear</button><button id="undo">Undo</button></div>
+<div class="actions"><button id="next">Next optimum</button><span id="which"></span></div><div class="strip"><button id="center">Try the center</button></div><p>Start with the solution and add the center. Each dot, its opposite and the center now lie on one line. Undo the move to repair the board.</p>
+</aside></section>
+<article id="proof"><small>The proof / odd grids with two mirrors</small><h2>Why stop at 40?</h2>
+<p><b>Start with 42.</b> Each of the 21 rows holds at most two dots. Our extra rule requires reflection across the central row and column.</p>
+<p><b>Look down the middle column.</b> If it is empty, only 20 columns remain. Two dots each give 40. If the center itself is marked, every other dot creates a forbidden triple with its opposite.</p>
+<p><b>Otherwise there are two middle-column dots.</b> They lie in different rows. Any second dot in either row would bring its mirror, making three. Those two rows lose one slot each, leaving 40 again.</p>
+<p>The same argument gives at most 2n − 2 dots for every odd n ≥ 3 with both mirrors. The placements above reach that ceiling for every odd size from 3 to 27. Lean verifies the general bound and the 21 × 21 example. Two programs count 20 optimal layouts at side 21, keeping transposes distinct. The unrestricted no-three-in-line problem remains separate.</p>
+<div class="actions"><a href="paper.pdf">Research note</a><a href="Mirror.lean">Lean proof</a><a href="lean.txt">Build log</a><a href="talk.pdf">Slides</a></div></article></main>
+<div id="cover"><div><small>Discrete geometry / Lean 4</small><h1>Mirror Grid</h1><p>Two mirrors. No three in line.<br>Why 40 dots are the limit on a 21 × 21 grid.</p></div></div>
+<script src="gallery.js"></script><script>
+const seeds=[[1],[2,1],[1,3,2],[1,3,4,2],[3,2,5,1,4],[3,5,4,2,1,6],[3,7,1,4,6,5,2],[7,5,8,6,2,4,1,3],[6,9,2,8,5,3,4,7,1],[6,9,2,10,5,3,4,7,1,8]];
+const $=id=>document.getElementById(id)
+let k=10,pts=new Set(),past=[]
+function orbit(x,y,on){for(const a of [x,-x])for(const b of [y,-y])pts[on?'add':'delete']([a,b].join())}
+function save(){past.push(new Set(pts));if(past.length>200)past.shift()}
+function move(x,y){save();orbit(x,y,!pts.has([x,y].join()));render()}
+let chosen=0
+function solve(){pts.clear();gallery[k][chosen].forEach(([x,y])=>orbit(x,y,true));render()}
+$('next').onclick=()=>{save();chosen=(chosen+1)%gallery[k].length;solve()}
+function render(){
+ $('which').textContent='Layout '+(chosen+1)+' of '+gallery[k].length
+ const ps=[...pts].map(s=>s.split(',').map(Number)),hits=new Set();let n=0
+ for(let i=0;i<ps.length;i++)for(let j=0;j<i;j++)for(let l=0;l<j;l++){
+ const [x,y]=ps[i],[a,b]=ps[j],[c,d]=ps[l]
+ if((a-x)*(d-y)===(b-y)*(c-x)){n++;for(let idx of [i,j,l])hits.add(ps[idx].join())}}
+ for(let b of $('board').children)b.className=(b.dataset.axis+' '+(pts.has(b.value)?'on ':'')+(hits.has(b.value)?'hit':''))
+ $('score').textContent=pts.size+' / '+4*k;$('bad').textContent=n.toLocaleString('en-US');$('bad').className='score'+(n?' bad':'')
+ $('status').textContent=n?'Coral dots belong to a straight line of at least three. Remove a group or undo.':pts.size===4*k?'Optimal. Every triple passes the straight-line test.':'No conflicts. Tap an empty position to add its mirror group.'
+ $('undo').disabled=!past.length
+}
+function setup(){k=+$('size').value;chosen=0;past=[];let grid=$('board');grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+(2*k+1)+',1fr)'
+ for(let y=k;y>=-k;y--)for(let x=-k;x<=k;x++){let b=document.createElement('button');b.dataset.axis=!x||!y?'axis':'';b.value=[x,y].join();b.setAttribute('aria-label','Toggle '+b.value);b.onclick=()=>move(x,y);grid.append(b)}
+ solve()}
+Object.keys(gallery).forEach((_,i)=>$('size').add(new Option((2*i+3)+' × '+(2*i+3),i+1)))
+$('size').value=10;$('size').onchange=setup;$('solve').onclick=()=>{save();solve()};$('clear').onclick=()=>{save();pts.clear();render()};$('center').onclick=()=>move(0,0);$('undo').onclick=()=>{if(past.length)pts=past.pop();render()};setup()
+if(location.hash==='#cover'){document.body.className='cover';$('cover').append($('board'))}
+</script></html>
