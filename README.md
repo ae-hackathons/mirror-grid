@@ -1,5 +1,9 @@
 # Mirror Grid
 
+**Formal proof in Lean 4**
+
+[Slides 10–11](talk.pdf#page=10) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
 [Open the puzzle](https://ae-hackathons.github.io/mirror-grid/) · [Paper](paper.pdf) · [Lean proof](Mirror.lean) · [Talk](talk.pdf)
 
 ![40-dot mirror puzzle](cover.png)

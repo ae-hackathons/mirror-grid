@@ -139,3 +139,19 @@ counts.txt
 Mirror.lean, Mirror.upper and Mirror.optimum
 
 paper.pdf, Sections 1–4
+
+## Formal proof in Lean 4
+
+[Slides 10–11](talk.pdf#page=10) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
+### 10. The mirrors cost two positions
+
+An empty middle column leaves 2k columns with at most two dots each. Otherwise, a dot off center in that column forces two rows with only one dot each. Any extra dot in either row would bring its reflection and form a triple.
+
+A dot at the center rules out every other dot because both reflections together create its opposite. The opening lines below set up the count and split on the middle column.
+
+### 11. The 21 by 21 optimum
+
+Lean checks the explicit set of dots against the grid limits, both reflections and the determinant test for every triple. The general upper bound with k = 10 then rules out any larger set.
+
+The construction and upper bound certify the optimum. The independent census of layouts is a separate computation.
