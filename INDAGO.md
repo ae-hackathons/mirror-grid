@@ -2,6 +2,8 @@
 
 ## Revision 2
 
+[Review on Indago](https://indago.ae.studio/submissions/cf384b17-116b-41ad-8f07-b9bd202e738e) (AE Studio sign-in).
+
 The revised paper proves a positive angle bound for each fixed grid by taking the absolute determinant of two integer vectors. It defines admissibility, clarifies the use of both reflections and identifies the specific witness checked by Mirror.sharp. The Lean source is unchanged.
 
 The [slope test](test.py) checks ten examples and 172 layouts. It now checks both published count files, all 13 odd side lengths, and the absence of empty-axis optima at sides 23 and 27. The Python and C++ enumerations independently reproduced the full table. Regenerating the gallery gave a byte-for-byte match. These are computations, separate from the formal upper bound.

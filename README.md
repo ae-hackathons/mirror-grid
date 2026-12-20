@@ -4,7 +4,7 @@
 >
 > Indago formally verified Theorem 1 in the original paper and rated it “needs work”. The revision corrects the angle bound and reproduces the full census.
 >
-> [Indago report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in) · [Revision and verification record](INDAGO.md)
+> [Revision 2 on Indago](https://indago.ae.studio/submissions/cf384b17-116b-41ad-8f07-b9bd202e738e) · [Original report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in) · [Revision and verification record](INDAGO.md)
 
 **Formal proof in Lean 4**
 
