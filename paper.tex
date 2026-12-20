@@ -21,15 +21,24 @@ Let $n=2k+1$, $k\ge1$, and use coordinates $-k,\ldots,k$.
 Reflection in the middle column and reflection in the middle row
 act independently, so $(x,y)$ requires all four sign choices
 $(\pm x,\pm y)$, with duplicates removed. These are the only symmetry
-requirements. The no-three rule applies to every Euclidean line.
+requirements. The no-three rule applies to every Euclidean line. We call a subset of
+this grid \emph{admissible} if it satisfies both reflection requirements
+and the no-three rule.
 
-The classical bound is two points per row. Flammenkamp's discussion
+The classical bound is two points per row \cite{overview}. Flammenkamp's discussion
 of odd reflection symmetry \cite{sym} already excludes $2n$. Here we
 account for the next missing point and determine how equality can occur.
 A computer vision interpretation is the placement of landmarks when a
 three-point procedure needs a nondegenerate triangle and the placement
-must respect two mirrors. This criterion alone gives no lower bound
-on the angles of such triangles.
+must respect two mirrors. On this fixed grid every angle $\theta$ of
+a triangle of selected points satisfies
+\[
+ \sin\theta=\frac{|\det(Q-P,R-P)|}{|Q-P|\,|R-P|}
+ \ge \frac{1}{2(n-1)^2},
+\]
+where $P$ is the vertex of the angle. The numerator is a positive
+integer and each side has length at most $\sqrt{2}(n-1)$. The bound
+depends on the grid size.
 
 \begin{theorem}
 Every admissible set has at most $4k=2n-2$ points.
@@ -68,7 +77,7 @@ For $p,q,r$ the test is
 The program \texttt{classify.py} extends permutations in increasing
 column distance. No single orbit contains a collinear triple. It checks
 every pair of orbits for a triple, then every triple of orbits with one
-point in each. In the latter case a reflection can move the newest point
+point in each. In the latter case the two axial reflections, applied as needed, can move the newest point
 to the nonnegative quadrant while preserving both earlier orbits.
 A rejected prefix remains invalid under extension. Independently,
 \texttt{independent.cpp} inserts every point of the new orbit in turn,
@@ -95,23 +104,29 @@ second family is essential according to the enumeration.
 In \texttt{Mirror.lean}, coordinates are translated by $(k,k)$.
 The predicate \texttt{Valid} checks the box, the two reflections and
 the determinant for all distinct triples. The theorem
-\texttt{Mirror.upper} gives the universal bound. For the example,
-\texttt{decide +kernel} checks the literal point set.
-The theorem \texttt{Mirror.optimum} combines both statements.
+\texttt{Mirror.upper} gives the bound for every $k\ge1$.
+For $k=10$, \texttt{Mirror.sharp} checks the specific translated set
+\texttt{Mirror.dots} and its cardinality 40 by \texttt{decide +kernel}.
+The theorem \texttt{Mirror.optimum} asserts existence of a valid set of
+size 40 and the upper bound 40 for all valid sets on that grid.
 Its reported axioms are \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. Use Lean and Mathlib v4.19.0 and the build
 instructions in the accompanying README.
 
 The census is a separate computation. The file \texttt{test.py}
-checks every displayed set with a third test, comparing reduced
+checks the ten examples in the \texttt{seeds} array of \texttt{index.html}
+and all 172 layouts in \texttt{gallery.js} for odd sides 3 through 27.
+It expands each gallery representative by both sign choices and compares reduced
 unoriented slopes from each point. A repeated slope is equivalent to
 a forbidden triple. Passing that test proves validity of each listed
 example, while completeness depends on the permutation argument and
 enumerators. The formal theorem makes no assumption about these counts.
 
-For reproducibility, the plain text census lists side length, count
-with empty axes and count with occupied axes. The downloadable gallery
-records one point per orbit. For example the first entry of the
+The files \texttt{counts.txt} and \texttt{independent.txt} each give
+the 13 rows of the table, with columns for side length, count with empty
+axes and count with occupied axes. The separate \texttt{census.txt}
+gives each side through 21, its empty-axis count and one example permutation.
+The gallery \texttt{gallery.js} records one point per orbit. For example the first entry of the
 21 by 21 gallery gives the witness above. No record or priority claim
 is made. The argument gives no improved bound for grids without these
 two symmetries. Attainment for all larger odd sizes is a separate question.

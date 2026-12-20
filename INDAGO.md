@@ -1,8 +1,18 @@
 # Indago verification for Mirror Grid
 
+## Revision 2
+
+The revised paper proves a positive angle bound for each fixed grid by taking the absolute determinant of two integer vectors. It defines admissibility, clarifies the use of both reflections and identifies the specific witness checked by Mirror.sharp. The Lean source is unchanged.
+
+The [slope test](test.py) checks ten examples and 172 layouts. It now checks both published count files, all 13 odd side lengths, and the absence of empty-axis optima at sides 23 and 27. The Python and C++ enumerations independently reproduced the full table. Regenerating the gallery gave a byte-for-byte match. These are computations, separate from the formal upper bound.
+
+The hosted verdict below applies to the original submission.
+
+## Original revision
+
 Checked [revision c74e6403](https://github.com/ae-hackathons/mirror-grid/tree/c74e640319e12dbb957df2c444039848475c1c0e) with Lean and Mathlib 4.19.0.
 
-## Hosted review
+## Hosted review of the original submission
 
 Indago formally verified Theorem 1, the upper bound of 2n − 2 points for odd n ≥ 3 with both reflections. It rated the paper “needs work”.
 
@@ -10,7 +20,7 @@ Both reviewers matched Theorem 1 to `Mirror.upper`. The audit flagged a nonblock
 
 [Read the Indago report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in).
 
-## Local kernel replay
+## Original local kernel replay
 
 Indago’s local Lean checker passed 5 theorem declarations in one module. No checked module had a kernel rejection. The theorem dependencies used only standard Lean axioms.
 

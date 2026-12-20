@@ -21,11 +21,18 @@ assert set((x+10,y+10) for x,y in P)==set((int(a),int(b)) for a,b in re.findall(
 assert list(solve(3))==[q for q in itertools.permutations(range(1,4)) if all((b[0]-a[0])*(c[1]-a[1])!=(b[1]-a[1])*(c[0]-a[0]) for a,b,c in itertools.combinations(board(q),3))]
 print('Lean witness and independent slope check agree.')
 g=json.loads(Path('gallery.js').read_text().strip().split('=')[1][:-1])
-for line in Path('independent.txt').read_text().splitlines():
+rows=Path('independent.txt').read_text().splitlines()
+assert rows==Path('counts.txt').read_text().splitlines()
+assert [int(row.split()[0]) for row in rows]==list(range(3,28,2))
+assert set(g)=={str(i) for i in range(1,14)}
+assert len(data)==10 and sum(map(len,g.values()))==172
+for line in rows:
     n,a,b=map(int,line.split())
     k=n//2
     layouts=g[str(k)]
     assert len(layouts)==a+b and sum(all(x*y for x,y in q) for q in layouts)==a
+    if n in (23,27):
+        assert a==0 and b>0
     unique=set()
     for layout in layouts:
         pts=frozenset((i*x,j*y) for x,y in layout for i in (-1,1) for j in (-1,1))
