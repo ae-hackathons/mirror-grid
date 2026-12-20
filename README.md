@@ -1,5 +1,11 @@
 # Mirror Grid
 
+> **Indago · Hosted review**
+>
+> Indago formally verified Theorem 1, the upper bound of 2n − 2 points for odd n ≥ 3 with both reflections. It rated the paper “needs work”.
+>
+> [Indago report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in) · [Local verification record](INDAGO.md)
+
 **Formal proof in Lean 4**
 
 [Slides 10–11](talk.pdf#page=10) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.

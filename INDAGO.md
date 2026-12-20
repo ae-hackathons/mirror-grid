@@ -1,0 +1,22 @@
+# Indago verification for Mirror Grid
+
+Checked [revision c74e6403](https://github.com/ae-hackathons/mirror-grid/tree/c74e640319e12dbb957df2c444039848475c1c0e) with Lean and Mathlib 4.19.0.
+
+## Hosted review
+
+Indago formally verified Theorem 1, the upper bound of 2n − 2 points for odd n ≥ 3 with both reflections. It rated the paper “needs work”.
+
+Both reviewers matched Theorem 1 to `Mirror.upper`. The audit flagged a nonblocking error about triangle angles on a fixed grid and left four claims unchecked, including the census total. The formal verdict applies to the upper bound.
+
+[Read the Indago report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in).
+
+## Local kernel replay
+
+Indago’s local Lean checker passed 5 theorem declarations in one module. No checked module had a kernel rejection. The theorem dependencies used only standard Lean axioms.
+
+The local run used [Indago’s Check.lean](https://github.com/ae-hackathons/indago/blob/5411ece1c63b38e4ed3aba070a323145e93eec06/backend/proofaudit/checks/lean/Check.lean) on macOS. Each source was compiled in dependency order. The checker read the compiled modules as data and replayed the declarations in Lean’s kernel. This checks the formal statements as written. Establishing whether they capture the claims in the paper requires a separate review.
+
+| Module | Theorem declarations |
+|---|---:|
+| [Mirror.lean](https://github.com/ae-hackathons/mirror-grid/blob/c74e640319e12dbb957df2c444039848475c1c0e/Mirror.lean) | 5 |
+| **Total** | **5** |
