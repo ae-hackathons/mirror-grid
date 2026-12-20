@@ -110,8 +110,9 @@ For $k=10$, \texttt{Mirror.sharp} checks the specific translated set
 The theorem \texttt{Mirror.optimum} asserts existence of a valid set of
 size 40 and the upper bound 40 for all valid sets on that grid.
 Its reported axioms are \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}. Use Lean and Mathlib v4.19.0 and the build
-instructions in the accompanying README.
+and \texttt{Quot.sound}. Use Lean and Mathlib v4.19.0 for the formal build.
+After fetching Mathlib and its cache, run \texttt{lake env lean Mirror.lean}
+in the project directory. This is separate from the census computations.
 
 The census is a separate computation. The file \texttt{test.py}
 checks the ten examples in the \texttt{seeds} array of \texttt{index.html}
@@ -123,7 +124,8 @@ example, while completeness depends on the permutation argument and
 enumerators. The formal theorem makes no assumption about these counts.
 
 The files \texttt{counts.txt} and \texttt{independent.txt} each give
-the 13 rows of the table, with columns for side length, count with empty
+one row per grid size, transposing the 13 size columns of the displayed
+table. The three fields are side length, count with empty
 axes and count with occupied axes. The separate \texttt{census.txt}
 gives each side through 21, its empty-axis count and one example permutation.
 The gallery \texttt{gallery.js} records one point per orbit. For example the first entry of the

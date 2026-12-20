@@ -1,5 +1,9 @@
 # Indago verification for Mirror Grid
 
+## Revision 3
+
+The second review ended with 21 claims unchecked. One reviewer could not start and two rulings failed. The report also identified a missing input during the independent gallery rerun. The [coordinate stream](points.txt) is now included, so gallery generation works in a fresh directory. The paper identifies the table columns and corresponding file rows, and includes an explicit Lean build command. The original formal result is unchanged.
+
 ## Revision 2
 
 [Review on Indago](https://indago.ae.studio/submissions/cf384b17-116b-41ad-8f07-b9bd202e738e) (AE Studio sign-in).

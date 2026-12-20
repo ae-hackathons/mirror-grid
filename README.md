@@ -2,7 +2,7 @@
 
 > **Indago · Hosted review**
 >
-> Indago formally verified Theorem 1 in the original paper and rated it “needs work”. The revision corrects the angle bound and reproduces the full census.
+> Indago formally verified Theorem 1 in the original paper and rated it “needs work”. The second review ended with 21 claims unchecked. The updated files include the gallery input and clarify the table and build steps.
 >
 > [Revision 2 on Indago](https://indago.ae.studio/submissions/cf384b17-116b-41ad-8f07-b9bd202e738e) · [Original report](https://indago.ae.studio/submissions/d68f41fe-9d9f-4bc2-ae74-f0def5c5c7f3) (AE Studio sign-in) · [Revision and verification record](INDAGO.md)
 
@@ -41,14 +41,17 @@ Compare [experiment.txt](experiment.txt) and [lean.txt](lean.txt). The recorded 
 
 ### Rebuild the census
 
+[points.txt](points.txt) contains the coordinate stream from the C++ enumeration. The gallery converter can run on this file on its own, even in a fresh working directory.
+
 The [paper](paper.pdf) proves the two permutation cases. The columns in [counts.txt](counts.txt) are side, layouts with empty axes, layouts with both axes occupied. Axis labels are fixed. Each placement is already invariant under both reflections. Transposes count separately when distinct. The two implementations agree on every row. They check the census computationally. Lean checks the general bound and one extremal witness.
 
 ```sh
 python3 -B classify.py 13 > python-counts.txt
 diff counts.txt python-counts.txt
 c++ -O3 -std=c++17 independent.cpp -o enumerate
-./enumerate 13 > cpp-counts.txt 2> points.txt
+./enumerate 13 > cpp-counts.txt 2> regenerated-points.txt
 diff counts.txt cpp-counts.txt
+diff points.txt regenerated-points.txt
 python3 -B gallery.py < points.txt > rebuilt.js
 diff gallery.js rebuilt.js
 ```
